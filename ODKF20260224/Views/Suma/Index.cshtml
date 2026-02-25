@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Suma";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Sumar dos números</h1>
+    <hr />
+
+    <form asp-controller="Suma" asp-action="Calcular" method="post" class="mt-4">
+        <div class="mb-3">
+            <label class="form-label">Primer número:</label>
+            <input type="number" step="any" name="num1" class="form-control" style="max-width: 200px; margin: 0 auto;" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Segundo número:</label>
+            <input type="number" step="any" name="num2" class="form-control" style="max-width: 200px; margin: 0 auto;" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Calcular</button>
+    </form>
+
+    @if (ViewBag.Resultado != null)
+    {
+        <div class="alert alert-success mt-4" role="alert" style="max-width: 400px; margin: 20px auto;">
+            <h4>Resultado:</h4>
+            <p>La suma de @ViewBag.Num1 y @ViewBag.Num2 es: <strong>@ViewBag.Resultado</strong></p>
+        </div>
+    }
+</div>
