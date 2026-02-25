@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "División";
+}
+
+<h2>Calculadora de División</h2>
+
+<form asp-action="Calcular" method="post">
+    <div>
+        <label>Número 1:</label>
+        <input type="number" step="any" name="numero1" required />
+    </div>
+    <br />
+    <div>
+        <label>Número 2:</label>
+        <input type="number" step="any" name="numero2" required />
+    </div>
+    <br />
+    <button type="submit">Dividir</button>
+</form>
+
+@if (ViewBag.Resultado != null)
+{
+    <h3>@ViewBag.Resultado</h3>
+}
